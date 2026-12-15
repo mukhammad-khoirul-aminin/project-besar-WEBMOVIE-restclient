@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineREST - About</title>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">CineREST</span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-item">Eksplorasi</a>
+        <a href="watchlist.html" class="nav-item">Watchlist</a>
+        <a href="about.html" class="nav-item is-active">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container about-page">
+    <div class="about-top-grid">
+      <section class="about-card">
+        <h2 class="about-card-title">🎬 Tujuan &amp; Fitur Utama</h2>
+        <p class="about-lead">
+          CineREST dibangun sebagai implementasi arsitektur RESTful Client tanpa backend perantara untuk mengambil dan menampilkan data film berformat JSON secara langsung di sisi klien.
+        </p>
+        <ul class="about-list">
+          <li>Pencarian judul film dan serial serta penyaringan tipe tayangan secara cepat.</li>
+          <li>Penyimpanan daftar tontonan pilihan pengguna pada fitur Watchlist.</li>
+          <li>Penampilan informasi detail tayangan dan pengujian otomatis menggunakan GitHub Actions.</li>
+        </ul>
+      </section>
+
+      <section class="about-card">
+        <h2 class="about-card-title">🔌 Spesifikasi Public API</h2>
+        <p class="about-lead">
+          Aplikasi ini terintegrasi dengan <strong>OMDb API (Open Movie Database)</strong> menggunakan format pertukaran data JSON.
+        </p>
+
+        <div class="api-box">
+          <div class="api-box-title">1. Search &amp; List Endpoint (Pencarian &amp; Daftar Film)</div>
+          <code class="api-url">https://www.omdbapi.com/?apikey=YOUR_API_KEY&amp;s=judul</code>
+        </div>
+
+        <div class="api-box">
+          <div class="api-box-title">2. Detail Endpoint (Informasi Lengkap Tayangan)</div>
+          <code class="api-url">https://www.omdbapi.com/?apikey=YOUR_API_KEY&amp;i=tt_id</code>
+        </div>
+      </section>
+    </div>
+
+    <section class="about-card about-team-section">
+      <h2 class="about-card-title">👥 Tim Pengembang</h2>
+      <p class="about-lead">
+        Kolaborasi pengembangan fitur, pengujian otomatis, dan pengelolaan repositori GitHub menggunakan alur Branch &amp; Pull Request.
+      </p>
+
+      <div class="team-grid">
+        <article class="member-card">
+          <span class="role-badge role-maintainer">Maintainer &amp; QA</span>
+          <h3 class="member-name">Mukhammad Khoirul Aminin</h3>
+          <p class="member-meta">NPM: 2413030033 • Kelas 3C</p>
+          <p class="member-desc">
+            Mengelola repositori utama GitHub, menyusun test case &amp; workflow CI/CD (<code>tests/test_project.py</code> &amp; <code>.github/workflows/test.yml</code>), serta mereview Pull Request.
+          </p>
+        </article>
+
+        <article class="member-card">
+          <span class="role-badge role-dev">Developer 1</span>
+          <h3 class="member-name">Linda Devita Anggraini</h3>
+          <p class="member-meta">NPM: 2413030001 • Kelas 3C</p>
+          <p class="member-desc">
+            Mengembangkan integrasi API serta halaman eksplorasi dan pencarian film (<code>index.html</code>, <code>js/Api/movieApi.js</code>, &amp; <code>js/pages/homePage.js</code>).
+          </p>
+        </article>
+
+        <article class="member-card">
+          <span class="role-badge role-dev">Developer 2</span>
+          <h3 class="member-name">Elsa Melania Putri</h3>
+          <p class="member-meta">NPM: 2413030003 • Kelas 3C</p>
+          <p class="member-desc">
+            Merancang dan mengembangkan fitur Watchlist serta penyimpanan status film pilihan pengguna (<code>watchlist.html</code> &amp; <code>js/state/watchlistStore.js</code>).
+          </p>
+        </article>
+
+        <article class="member-card">
+          <span class="role-badge role-dev">Developer 3</span>
+          <h3 class="member-name">Khansa Sahara</h3>
+          <p class="member-meta">NPM: 2413030004 • Kelas 3C</p>
+          <p class="member-desc">
+            Menyusun antarmuka detail tayangan dan halaman dokumentasi Tentang Aplikasi (<code>about.html</code>, <code>js/UI/uiHelpers.js</code>, &amp; <code>css/pages.css</code>).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="about-footer">
+      CineREST • Portal Informasi Film REST Client
+    </footer>
+  </main>
+</body>
+</html>
