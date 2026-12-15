@@ -1,0 +1,25 @@
+name: Project Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run test suite
+        env:
+          MOVIE_API_KEY: ${{ secrets.MOVIE_API_KEY }}
+        run: python tests/test_project.py

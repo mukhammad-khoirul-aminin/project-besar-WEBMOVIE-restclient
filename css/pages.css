@@ -1,0 +1,220 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.detail-wrapper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail-poster {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.detail-content h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.tag.rating {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.detail-plot {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+.detail-specs {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.detail-specs span {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-poster {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+.about-page {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.about-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+}
+
+.about-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.about-lead {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.about-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.api-box {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.api-box:last-child {
+  margin-bottom: 0;
+}
+
+.api-box-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.api-url {
+  font-size: 0.8rem;
+  word-break: break-all;
+  opacity: 0.9;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.member-card {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.95rem;
+}
+
+.role-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+
+.role-maintainer {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.role-dev {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.member-name {
+  margin: 0 0 0.2rem;
+  font-size: 0.98rem;
+}
+
+.member-meta {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.member-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.about-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  opacity: 0.7;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .about-top-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-top-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

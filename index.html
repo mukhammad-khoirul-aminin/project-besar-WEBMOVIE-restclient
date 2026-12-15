@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineREST - Home</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">CineREST</span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-item is-active" aria-current="page">Eksplorasi</a>
+        <a href="watchlist.html" class="nav-item">Watchlist</a>
+        <a href="about.html" class="nav-item">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container home-main">
+    <form id="search-form" class="search-bar" role="search">
+      <label for="search-input" class="sr-only">Cari judul film</label>
+      <input
+        type="text"
+        id="search-input"
+        name="query"
+        placeholder="Cari judul film..."
+        value="Avengers"
+        autocomplete="off"
+      />
+
+      <label for="type-select" class="sr-only">Tipe konten</label>
+      <select id="type-select" name="type">
+        <option value="">Semua Tipe</option>
+        <option value="movie">Film</option>
+        <option value="series">Series</option>
+      </select>
+
+      <button type="submit" id="search-btn">Cari</button>
+    </form>
+
+    <p id="result-info" class="result-info" role="status" aria-live="polite"></p>
+    <div id="movie-grid" class="movie-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-about">
+          <div class="footer-logo-circle" aria-hidden="true">🎬</div>
+          <div class="footer-about-content">
+            <h3 class="footer-heading">Tentang</h3>
+            <p class="footer-subtitle">CineREST Portal Film &amp; Series</p>
+            <p class="footer-desc">
+              CineREST adalah aplikasi web RESTful Client yang mengambil data film dan series secara langsung dari Public API serta membantu pengguna mengelola daftar tontonan.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Film &amp; Series</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Eksplorasi</a></li>
+            <li><a href="watchlist.html">Watchlist</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Kategori</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Semua Tipe</a></li>
+            <li><a href="index.html?type=movie">Film</a></li>
+            <li><a href="index.html?type=series">Series</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Informasi</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">Tentang Aplikasi</a></li>
+            <li><a href="about.html">Spesifikasi API</a></li>
+            <li><a href="about.html">Tim Pengembang</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-share">
+          <h4 class="footer-col-title">Bagikan Ke</h4>
+          <div class="footer-social-list">
+            <a href="javascript:void(0)" class="social-btn" data-share="x" aria-label="Bagikan ke X">𝕏</a>
+            <a href="javascript:void(0)" class="social-btn" data-share="facebook" aria-label="Bagikan ke Facebook">f</a>
+            <a href="javascript:void(0)" class="social-btn" data-share="instagram" aria-label="Bagikan ke Instagram">◎</a>
+            <a href="javascript:void(0)" class="social-btn" data-share="youtube" aria-label="Bagikan ke YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 - CineREST Project</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initHomePage } from './js/pages/homePage.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        initHomePage();
+      } catch (err) {
+        console.error('Gagal menginisialisasi halaman beranda:', err);
+        const info = document.getElementById('result-info');
+        if (info) {
+          info.textContent = 'Terjadi kendala saat memuat halaman. Silakan muat ulang.';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
