@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineREST - Watchlist Saya</title>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">CineREST</span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-item">Eksplorasi</a>
+        <a href="watchlist.html" class="nav-item is-active">Watchlist</a>
+        <a href="about.html" class="nav-item">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container watchlist-page" style="padding-top: 2rem;">
+    <h2 id="watchlist-title" style="margin-bottom: 1.5rem;">Watchlist Saya</h2>
+    <div id="watchlist-grid" class="movie-grid" aria-live="polite">
+      <p class="watchlist-empty">Memuat daftar watchlist...</p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initWatchlistPage } from './js/pages/watchlistPage.js';
+    initWatchlistPage();
+  </script>
+</body>
+</html>
