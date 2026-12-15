@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineREST - Detail Film</title>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true">🎬</span>
+        <span class="brand-text">CineREST</span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-item">Eksplorasi</a>
+        <a href="watchlist.html" class="nav-item">Watchlist</a>
+        <a href="about.html" class="nav-item">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail-page">
+    <div class="detail-actions">
+      <a href="index.html" id="btn-back" class="btn-back">← Kembali ke Eksplorasi</a>
+    </div>
+
+    <section id="detail-container" class="detail-container" aria-live="polite">
+      <p class="detail-loading">Memuat detail film...</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initDetailPage } from './js/pages/detailPage.js';
+
+    const backBtn = document.getElementById('btn-back');
+    if (backBtn && window.history.length > 1) {
+      backBtn.addEventListener('click', (event) => {
+        const ref = document.referrer;
+        if (ref && ref.startsWith(window.location.origin)) {
+          event.preventDefault();
+          window.history.back();
+        }
+      });
+    }
+
+    initDetailPage();
+  </script>
+</body>
+</html>
